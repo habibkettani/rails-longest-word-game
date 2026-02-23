@@ -1,0 +1,28 @@
+<div class="container">
+  <h1>Longest Word Game - Résultat</h1>
+
+  <%# On détermine la classe CSS en fonction du message (succès ou erreur) %>
+  <% is_success = @result.include?("Félicitations") %>
+
+  <div class="result-message <%= is_success ? 'result-success' : 'result-error' %>">
+    <p><%= @result %></p>
+  </div>
+
+  <div class="score-details">
+    <p>Ton mot : <strong><%= @word %></strong></p>
+    <p>Lettres disponibles :
+      <div class="letters-container" style="gap: 5px; margin: 10px 0;">
+        <% @letters.each do |letter| %>
+          <%# On réutilise les petites cartes, mais en plus petit si tu veux %>
+          <div class="letter-card" style="width: 30px; height: 30px; font-size: 16px;">
+            <%= letter %>
+          </div>
+        <% end %>
+      </div>
+    </p>
+  </div>
+
+  <hr>
+
+  <%= link_to "Rejouer une partie", new_path, class: "btn-back" %>
+</div>
